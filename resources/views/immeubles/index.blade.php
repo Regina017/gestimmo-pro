@@ -29,7 +29,7 @@
         @foreach($immeubles as $immeuble)
 
             <tr>
-                <td>{{ $immeuble->id }}</td>
+                <td>{{ $loop->iteration }}</td>
                 <td>{{ $immeuble->nom }}</td>
                 <td>{{ $immeuble->adresse }}</td>
                 <td>{{ $immeuble->ville }}</td>
