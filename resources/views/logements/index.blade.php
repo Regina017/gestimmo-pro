@@ -57,9 +57,12 @@
                         <tr>
 
                             <td>
-                                {{ $loop->iteration }}
-
-                            </td>
+    {{
+        ($logements->currentPage() - 1)
+        * $logements->perPage()
+        + $loop->iteration
+    }}
+</td>
 
                             <td>
                                 {{ $logement->immeuble->nom ?? 'Aucun immeuble' }}
