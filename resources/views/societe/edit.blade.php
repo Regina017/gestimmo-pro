@@ -171,46 +171,34 @@
 
                 </div>
 
-    @if(!empty($societe->logo))
-
-<div class="mb-4">
-
-    <label class="form-label">
-        Logo actuel
-    </label>
-
-    <br>
+  @if(
+    !empty($societe->logo) &&
+    file_exists(public_path('storage/' . $societe->logo))
+)
 
     <img
-    src="{{ $societe->logo_url }}"
-    alt="Logo"
-    style="
-        max-width:250px;
-        max-height:250px;
-        border:1px solid #ddd;
-        background:#fff;
-        padding:10px;
-        object-fit:contain;
-    ">
-
-    <div class="mt-3">
-
-       <a
-    href="{{ $societe->logo_url }}"
-    target="_blank"
-    class="btn btn-outline-primary btn-sm">
-    Tester le logo
-</a>
-
-    </div>
-
-</div>
+        src="{{ asset('storage/' . $societe->logo) }}"
+        alt="Logo"
+        style="
+            max-width:250px;
+            max-height:250px;
+            border:1px solid #ddd;
+            padding:10px;
+            background:#fff;
+        ">
 
 @else
 
-<div class="alert alert-warning">
-    Aucun logo enregistré.
-</div>
+    <img
+        src="{{ asset('images/logo.png') }}"
+        alt="Logo"
+        style="
+            max-width:250px;
+            max-height:250px;
+            border:1px solid #ddd;
+            padding:10px;
+            background:#fff;
+        ">
 
 @endif
 

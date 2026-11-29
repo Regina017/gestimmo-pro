@@ -152,28 +152,51 @@
         $societe = \App\Models\Societe::first();
     @endphp
 
-    <div class="logo">
+<div class="logo">
 
-        @if($societe && !empty($societe->logo))
+    @php
+        $societe = \App\Models\Societe::first();
+    @endphp
 
-            <img
-                src="{{ asset('storage/' . $societe->logo) }}"
-                alt="Logo Société"
-                style="
-                    max-height:120px;
-                    max-width:180px;
-                    width:auto;
-                    height:auto;
-                    display:block;
-                    margin:0 auto 12px auto;
-                    object-fit:contain;
-                ">
+    @if(
+        $societe &&
+        !empty($societe->logo) &&
+        file_exists(public_path('storage/' . $societe->logo))
+    )
 
-        @endif
+        <img
+            src="{{ asset('storage/' . $societe->logo) }}"
+            alt="Logo Société"
+            style="
+                max-height:120px;
+                max-width:180px;
+                width:auto;
+                height:auto;
+                display:block;
+                margin:0 auto 12px auto;
+                object-fit:contain;
+            ">
 
-        <h4>Gestimmo‑Pro</h4>
+    @else
 
-    </div>
+        <img
+            src="{{ asset('images/logo.png') }}"
+            alt="Logo Société"
+            style="
+                max-height:120px;
+                max-width:180px;
+                width:auto;
+                height:auto;
+                display:block;
+                margin:0 auto 12px auto;
+                object-fit:contain;
+            ">
+
+    @endif
+
+    <h4>Gestimmo‑Pro</h4>
+
+</div>
 
     <nav class="mt-3">
 
