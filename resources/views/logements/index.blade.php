@@ -57,7 +57,8 @@
                         <tr>
 
                             <td>
-                                {{ $logement->id }}
+                                {{ $loop->iteration }}
+
                             </td>
 
                             <td>

@@ -94,7 +94,7 @@
                     <tr>
 
                         <td>
-                            {{ $locataire->id }}
+                            {{ $loop->iteration }}
                         </td>
 
                         <td>

@@ -103,7 +103,7 @@
                         <tr>
 
                             <td>
-                                {{ $contrat->id }}
+                                {{ $loop->iteration }}
                             </td>
 
                             <td>
