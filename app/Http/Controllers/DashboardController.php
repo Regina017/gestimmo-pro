@@ -95,24 +95,30 @@ class DashboardController extends Controller
 
         foreach ($contratsActifs as $contrat) {
 
-            $paiementExiste = Paiement::where(
-                'contrat_id',
-                $contrat->id
-            )
-            ->whereMonth(
-                'date_paiement',
-                now()->month
-            )
-            ->whereYear(
-                'date_paiement',
-                now()->year
-            )
-            ->exists();
+    $paiementExiste = Paiement::where(
+        'contrat_id',
+        $contrat->id
+    )
+    ->whereMonth(
+        'date_paiement',
+        now()->month
+    )
+    ->whereYear(
+        'date_paiement',
+        now()->year
+    )
+    ->exists();
 
-            if (!$paiementExiste) {
-                $impayes++;
-            }
-        }
+    if ($paiementExiste) {
+
+        $payes++;
+
+    } else {
+
+        $impayes++;
+
+    }
+}
 
         /*
         |--------------------------------------------------------------------------
@@ -253,6 +259,7 @@ compact(
     'depenses',
     'benefice',
     'impayes',
+    'payes',
     'totalNotifications',
     'echeancesLoyer',
     'contratsEnRetard',

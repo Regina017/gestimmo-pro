@@ -196,7 +196,7 @@
 
     <div class="row g-4 mt-3">
 
-        <div class="col-lg-6">
+        <div class="col-lg-4">
 
             <div class="card bg-danger text-white shadow">
 
@@ -211,8 +211,23 @@
             </div>
 
         </div>
+        <div class="col-lg-4">
 
-        <div class="col-lg-6">
+    <div class="card bg-success text-white shadow">
+
+        <div class="card-body text-center">
+
+            <h5>✅ Payés</h5>
+
+            <h1>{{ $payes }}</h1>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <div class="col-lg-4">
 
             <div class="card bg-secondary text-white shadow">
 
@@ -256,7 +271,7 @@
 
     <div class="row mt-4">
 
-    <div class="col-lg-6">
+    <div class="col-lg-4">
 
         <div class="card shadow">
 
@@ -274,7 +289,7 @@
 
     </div>
 
-    <div class="col-lg-6">
+    <div class="col-lg-4">
 
         <div class="card shadow">
 
