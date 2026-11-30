@@ -235,6 +235,38 @@
             <i class="fas fa-money-bill-wave"></i>
             Paiements
         </a>
+        <a href="{{ route('dashboard') }}"
+   class="nav-link">
+    <i class="fas fa-circle-exclamation text-danger"></i>
+    Impayés
+    @if(isset($impayes) && $impayes > 0)
+        <span class="badge bg-danger float-end">
+            {{ $impayes }}
+        </span>
+    @endif
+</a>
+
+<a href="{{ route('dashboard') }}"
+   class="nav-link">
+    <i class="fas fa-circle-check text-success"></i>
+    Payés
+    @if(isset($payes) && $payes > 0)
+        <span class="badge bg-success float-end">
+            {{ $payes }}
+        </span>
+    @endif
+</a>
+
+<a href="{{ route('dashboard') }}"
+   class="nav-link">
+    <i class="fas fa-hourglass-half text-warning"></i>
+    Échéances
+    @if(isset($echeancesLoyer) && $echeancesLoyer > 0)
+        <span class="badge bg-warning text-dark float-end">
+            {{ $echeancesLoyer }}
+        </span>
+    @endif
+</a>
 
         <a href="{{ route('depenses.index') }}"
            class="nav-link {{ request()->routeIs('depenses.*') ? 'active' : '' }}">
