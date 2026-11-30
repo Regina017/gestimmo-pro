@@ -39,14 +39,17 @@
 
                         @foreach($contrats as $contrat)
 
-                            <option
-                                value="{{ $contrat->id }}">
+<option value="{{ $contrat->id }}">
 
-                                Contrat #{{ $contrat->id }}
+    Contrat #{{ $contrat->id }}
+    -
+    {{ $contrat->locataire->nom ?? 'Sans locataire' }}
+    -
+    Logement {{ $contrat->logement->numero ?? 'N/A' }}
 
-                            </option>
+</option>
 
-                        @endforeach
+@endforeach
 
                     </select>
 
