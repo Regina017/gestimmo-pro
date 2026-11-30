@@ -85,15 +85,16 @@ class DashboardController extends Controller
             'loyer'
         );
 
-        /*
-        |--------------------------------------------------------------------------
-        | Impayés
-        |--------------------------------------------------------------------------
-        */
+     /*
+|--------------------------------------------------------------------------
+| Paiements du mois
+|--------------------------------------------------------------------------
+*/
 
-        $impayes = 0;
+$impayes = 0;
+$payes = 0;
 
-        foreach ($contratsActifs as $contrat) {
+foreach ($contratsActifs as $contrat) {
 
     $paiementExiste = Paiement::where(
         'contrat_id',
@@ -119,7 +120,6 @@ class DashboardController extends Controller
 
     }
 }
-
         /*
         |--------------------------------------------------------------------------
         | Échéances sous 7 jours
