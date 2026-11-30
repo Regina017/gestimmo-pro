@@ -78,23 +78,27 @@
 
                 <thead class="table-dark">
 
-                    <tr>
+<tr>
 
-                        <th>ID</th>
+    <th>#</th>
 
-                        <th>Date début</th>
+    <th>Locataire</th>
 
-                        <th>Date fin</th>
+    <th>Logement</th>
 
-                        <th>Loyer</th>
+    <th>Date début</th>
 
-                        <th>Statut</th>
+    <th>Date fin</th>
 
-                        <th width="300">Actions</th>
+    <th>Loyer</th>
 
-                    </tr>
+    <th>Statut</th>
 
-                </thead>
+    <th width="300">Actions</th>
+
+</tr>
+
+</thead>
 
                 <tbody>
 
@@ -102,90 +106,92 @@
 
                         <tr>
 
-                            <td>
-                                {{ $loop->iteration }}
-                            </td>
+    <td>
+        {{ ($contrats->currentPage() - 1) * $contrats->perPage() + $loop->iteration }}
+    </td>
 
-                            <td>
-                                {{ optional($contrat->date_debut)->format('d/m/Y') ?? $contrat->date_debut }}
-                            </td>
+    <td>
+        {{ $contrat->locataire->nom ?? 'Non défini' }}
+    </td>
 
-                            <td>
-                                {{ optional($contrat->date_fin)->format('d/m/Y') ?? $contrat->date_fin }}
-                            </td>
+    <td>
+        {{ $contrat->logement->numero ?? 'Non défini' }}
+    </td>
 
-                            <td class="fw-bold text-success">
+    <td>
+        {{ \Carbon\Carbon::parse($contrat->date_debut)->format('d/m/Y') }}
+    </td>
 
-                                {{ number_format((float)$contrat->loyer, 2, ',', ' ') }} $
+    <td>
+        {{ \Carbon\Carbon::parse($contrat->date_fin)->format('d/m/Y') }}
+    </td>
 
-                            </td>
+    <td class="fw-bold text-success">
+        {{ number_format((float) $contrat->loyer, 2, ',', ' ') }} $
+    </td>
 
-                            <td>
+    <td>
 
-                                @if($contrat->statut === 'Actif')
+        @if($contrat->statut === 'Actif')
 
-                                    <span class="badge bg-success">
+            <span class="badge bg-success">
+                Actif
+            </span>
 
-                                        Actif
+        @elseif($contrat->statut === 'Terminé')
 
-                                    </span>
+            <span class="badge bg-secondary">
+                Terminé
+            </span>
 
-                                @else
+        @else
 
-                                    <span class="badge bg-secondary">
+            <span class="badge bg-warning text-dark">
+                {{ $contrat->statut }}
+            </span>
 
-                                        {{ $contrat->statut }}
+        @endif
 
-                                    </span>
+    </td>
 
-                                @endif
+    <td>
 
-                            </td>
+        <a href="{{ route('contrats.show', $contrat) }}"
+           class="btn btn-info btn-sm">
+            <i class="fas fa-eye"></i>
+        </a>
 
-                            <td>
+        <a href="{{ route('contrats.edit', $contrat) }}"
+           class="btn btn-warning btn-sm">
+            <i class="fas fa-pen"></i>
+        </a>
 
-                                <a href="{{ route('contrats.show', $contrat) }}"
-                                   class="btn btn-info btn-sm">
+        <a href="{{ route('contrats.pdf', $contrat) }}"
+           class="btn btn-secondary btn-sm">
+            <i class="fas fa-file-pdf"></i>
+        </a>
 
-                                    <i class="fas fa-eye"></i>
+        <form action="{{ route('contrats.destroy', $contrat) }}"
+              method="POST"
+              class="d-inline">
 
-                                </a>
+            @csrf
+            @method('DELETE')
 
-                                <a href="{{ route('contrats.edit', $contrat) }}"
-                                   class="btn btn-warning btn-sm">
+            <button
+                type="submit"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('Supprimer ce contrat ?')">
 
-                                    <i class="fas fa-pen"></i>
+                <i class="fas fa-trash"></i>
 
-                                </a>
+            </button>
 
-                                <a href="{{ route('contrats.pdf', $contrat) }}"
-                                   class="btn btn-secondary btn-sm">
+        </form>
 
-                                    <i class="fas fa-file-pdf"></i>
+    </td>
 
-                                </a>
-
-                                <form action="{{ route('contrats.destroy', $contrat) }}"
-                                      method="POST"
-                                      class="d-inline">
-
-                                    @csrf
-
-                                    @method('DELETE')
-
-                                    <button type="submit"
-                                            class="btn btn-danger btn-sm"
-                                            onclick="return confirm('Supprimer ce contrat ?')">
-
-                                        <i class="fas fa-trash"></i>
-
-                                    </button>
-
-                                </form>
-
-                            </td>
-
-                        </tr>
+</tr>
 
                     @empty
 
