@@ -28,10 +28,15 @@ class DashboardController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $contratsActifs = Contrat::where(
-            'statut',
-            'Actif'
-        )->get();
+        $contratsActifs = Contrat::with([
+    'locataire',
+    'logement'
+])
+->where(
+    'statut',
+    'Actif'
+)
+->get();
 
         $totalContrats = $contratsActifs->count();
 
@@ -93,6 +98,48 @@ class DashboardController extends Controller
 
 $impayes = 0;
 $payes = 0;
+$listeImpayes = [];
+$listePayes = [];
+$listeEcheances = [];
+
+foreach ($contratsActifs as $contrat) {
+
+    $paiementExiste = Paiement::where(
+        'contrat_id',
+        $contrat->id
+    )
+    ->whereMonth(
+        'date_paiement',
+        now()->month
+    )
+    ->whereYear(
+        'date_paiement',
+        now()->year
+    )
+    ->exists();
+
+    if ($paiementExiste) {
+
+        $listePayes[] = $contrat;
+
+    } else {
+
+        $listeImpayes[] = $contrat;
+
+    }
+
+    if (
+        $contrat->date_fin &&
+        $contrat->date_fin->between(
+            now(),
+            now()->copy()->addDays(7)
+        )
+    ) {
+
+        $listeEcheances[] = $contrat;
+
+    }
+}
 
 foreach ($contratsActifs as $contrat) {
 
@@ -260,16 +307,17 @@ compact(
     'benefice',
     'impayes',
     'payes',
+    'listeImpayes',
+    'listePayes',
+    'listeEcheances',
     'totalNotifications',
     'echeancesLoyer',
     'contratsEnRetard',
     'paiementsRecents',
     'impayesParMois',
     'loyersAttendus',
-
     'logementsOccupes',
     'logementsLibres',
-
     'contratsActifsCount',
     'contratsTerminesCount',
     'contratsSuspendusCount'
