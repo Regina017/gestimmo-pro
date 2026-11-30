@@ -50,11 +50,12 @@ class LogementController extends Controller
         ]);
 
         Logement::create([
-            'numero'      => $request->numero,
-            'type'        => $request->type,
-            'loyer'       => $request->loyer,
-            'immeuble_id' => $request->immeuble_id,
-        ]);
+    'numero'      => $request->numero,
+    'type'        => $request->type,
+    'loyer'       => $request->loyer,
+    'immeuble_id' => $request->immeuble_id,
+    'statut'      => 'Vacant',
+]);
 
         return redirect()
             ->route('logements.index')

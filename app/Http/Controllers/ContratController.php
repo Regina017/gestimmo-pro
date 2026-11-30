@@ -70,6 +70,10 @@ class ContratController extends Controller
             'caution' => $request->caution ?? 0,
             'statut' => $request->statut ?? 'Actif',
         ]);
+        Logement::where('id', $request->logement_id)
+    ->update([
+        'statut' => 'Occupé'
+    ]);
 
         return redirect()
             ->route('contrats.index')
@@ -156,7 +160,14 @@ class ContratController extends Controller
     {
         try {
 
-            $contrat->delete();
+            $logementId = $contrat->logement_id;
+
+$contrat->delete();
+
+Logement::where('id', $logementId)
+    ->update([
+        'statut' => 'Vacant'
+    ]);
 
             return redirect()
                 ->route('contrats.index')
