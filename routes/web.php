@@ -136,6 +136,17 @@ Route::middleware(['auth'])->group(function () {
         [UserController::class, 'debloquer']
     )->name('users.debloquer');
 });
+Route::get('/impayes', function () {
+    return view('dashboard.impayes');
+})->name('impayes.index');
+
+Route::get('/payes', function () {
+    return view('dashboard.payes');
+})->name('payes.index');
+
+Route::get('/echeances', function () {
+    return view('dashboard.echeances');
+})->name('echeances.index');
 
 /*
 |--------------------------------------------------------------------------
