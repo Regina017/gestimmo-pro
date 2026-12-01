@@ -2,23 +2,57 @@
 
 @section('content')
 
-<div class="container">
+<div class="card shadow">
 
-    <div class="card shadow">
+    <div class="card-header bg-warning">
 
-        <div class="card-header bg-warning">
+        <h4>⏳ Contrats à échéance</h4>
 
-            <h4>⏳ Contrats à échéance</h4>
+    </div>
 
-        </div>
+    <div class="card-body">
 
-        <div class="card-body">
+        <table class="table table-bordered">
 
-            <p>
-                Liste des contrats qui arrivent bientôt à échéance.
-            </p>
+            <thead>
 
-        </div>
+                <tr>
+                    <th>Locataire</th>
+                    <th>Logement</th>
+                    <th>Date fin</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @forelse($listeEcheances as $contrat)
+
+                    <tr>
+
+                        <td>{{ $contrat->locataire->nom ?? 'N/A' }}</td>
+
+                        <td>{{ $contrat->logement->numero ?? 'N/A' }}</td>
+
+                        <td>{{ $contrat->date_fin->format('d/m/Y') }}</td>
+
+                    </tr>
+
+                @empty
+
+                    <tr>
+
+                        <td colspan="3" class="text-center">
+                            Aucune échéance
+                        </td>
+
+                    </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
 
     </div>
 

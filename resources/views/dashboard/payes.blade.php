@@ -2,23 +2,57 @@
 
 @section('content')
 
-<div class="container">
+<div class="card shadow">
 
-    <div class="card shadow">
+    <div class="card-header bg-success text-white">
 
-        <div class="card-header bg-success text-white">
+        <h4>✅ Paiements reçus</h4>
 
-            <h4>✅ Paiements reçus</h4>
+    </div>
 
-        </div>
+    <div class="card-body">
 
-        <div class="card-body">
+        <table class="table table-bordered">
 
-            <p>
-                Liste complète des paiements reçus.
-            </p>
+            <thead>
 
-        </div>
+                <tr>
+                    <th>Locataire</th>
+                    <th>Logement</th>
+                    <th>Loyer</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @forelse($listePayes as $contrat)
+
+                    <tr>
+
+                        <td>{{ $contrat->locataire->nom ?? 'N/A' }}</td>
+
+                        <td>{{ $contrat->logement->numero ?? 'N/A' }}</td>
+
+                        <td>{{ number_format($contrat->loyer,2,',',' ') }} $</td>
+
+                    </tr>
+
+                @empty
+
+                    <tr>
+
+                        <td colspan="3" class="text-center">
+                            Aucun paiement
+                        </td>
+
+                    </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
 
     </div>
 

@@ -296,33 +296,82 @@ $contratsSuspendusCount = Contrat::where(
     'statut',
     'Suspendu'
 )->count();
-return view(
-            'dashboard.index',
-compact(
-    'totalBiens',
-    'totalLocataires',
-    'totalContrats',
-    'revenus',
-    'depenses',
-    'benefice',
-    'impayes',
-    'payes',
-    'listeImpayes',
-    'listePayes',
-    'listeEcheances',
-    'totalNotifications',
-    'echeancesLoyer',
-    'contratsEnRetard',
-    'paiementsRecents',
-    'impayesParMois',
-    'loyersAttendus',
-    'logementsOccupes',
-    'logementsLibres',
-    'contratsActifsCount',
-    'contratsTerminesCount',
-    'contratsSuspendusCount'
-)
 
-        );
-    }
+return view(
+    'dashboard.index',
+    compact(
+        'totalBiens',
+        'totalLocataires',
+        'totalContrats',
+        'revenus',
+        'depenses',
+        'benefice',
+        'impayes',
+        'payes',
+        'listeImpayes',
+        'listePayes',
+        'listeEcheances',
+        'totalNotifications',
+        'echeancesLoyer',
+        'contratsEnRetard',
+        'paiementsRecents',
+        'impayesParMois',
+        'loyersAttendus',
+        'logementsOccupes',
+        'logementsLibres',
+        'contratsActifsCount',
+        'contratsTerminesCount',
+        'contratsSuspendusCount'
+    )
+);
+}
+
+public function impayes()
+{
+    return view(
+        'dashboard.impayes',
+        [
+            'listeImpayes' => Contrat::with([
+                'locataire',
+                'logement'
+            ])->where(
+                'statut',
+                'Actif'
+            )->get()
+        ]
+    );
+}
+
+public function payes()
+{
+    return view(
+        'dashboard.payes',
+        [
+            'listePayes' => Contrat::with([
+                'locataire',
+                'logement'
+            ])->where(
+                'statut',
+                'Actif'
+            )->get()
+        ]
+    );
+}
+
+public function echeances()
+{
+    return view(
+        'dashboard.echeances',
+        [
+            'listeEcheances' => Contrat::with([
+                'locataire',
+                'logement'
+            ])->where(
+                'statut',
+                'Actif'
+            )->get()
+        ]
+    );
+}
+
 }
