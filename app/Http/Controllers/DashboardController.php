@@ -8,6 +8,7 @@ use App\Models\Contrat;
 use App\Models\Paiement;
 use App\Models\Depense;
 
+
 class DashboardController extends Controller
 {
     public function index()
@@ -212,9 +213,11 @@ foreach ($contratsActifs as $contrat) {
         |--------------------------------------------------------------------------
         */
 
-        $paiementsRecents = Paiement::latest()
-            ->take(10)
-            ->get();
+        $paiementsRecents = Paiement::latest(
+    'date_paiement'
+)
+->limit(10)
+->get();
 
         /*
         |--------------------------------------------------------------------------
@@ -233,35 +236,11 @@ foreach ($contratsActifs as $contrat) {
         |--------------------------------------------------------------------------
         */
 
-        $impayesParMois = [];
-
-        for ($mois = 1; $mois <= 12; $mois++) {
-
-            $nbImpayes = 0;
-
-            foreach ($contratsActifs as $contrat) {
-
-                $paiementTrouve = Paiement::where(
-                    'contrat_id',
-                    $contrat->id
-                )
-                ->whereMonth(
-                    'date_paiement',
-                    $mois
-                )
-                ->whereYear(
-                    'date_paiement',
-                    now()->year
-                )
-                ->exists();
-
-                if (!$paiementTrouve) {
-                    $nbImpayes++;
-                }
-            }
-
-            $impayesParMois[] = $nbImpayes;
-        }
+        $impayesParMois = array_fill(
+    0,
+    12,
+    0
+);
 
         /*
 |--------------------------------------------------------------------------
@@ -325,7 +304,7 @@ return view(
     )
 );
 }
-
+  
 public function impayes()
 {
     $contratsActifs = Contrat::with([
@@ -363,6 +342,7 @@ public function impayes()
         compact('listeImpayes')
     );
 }
+
 public function payes()
 {
     $contratsActifs = Contrat::with([
