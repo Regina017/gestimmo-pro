@@ -198,6 +198,9 @@
 
     <div class="col-lg-4">
 
+    <a href="{{ route('impayes.index') }}"
+       class="text-decoration-none">
+
         <div class="card bg-danger text-white shadow">
 
             <div class="card-body text-center">
@@ -210,9 +213,14 @@
 
         </div>
 
-    </div>
+    </a>
+
+</div>
 
     <div class="col-lg-4">
+
+    <a href="{{ route('payes.index') }}"
+       class="text-decoration-none">
 
         <div class="card bg-success text-white shadow">
 
@@ -226,9 +234,14 @@
 
         </div>
 
-    </div>
+    </a>
+
+</div>
 
     <div class="col-lg-4">
+
+    <a href="{{ route('echeances.index') }}"
+       class="text-decoration-none">
 
         <div class="card bg-secondary text-white shadow">
 
@@ -242,7 +255,7 @@
 
         </div>
 
-    </div>
+    </a>
 
 </div>
 
