@@ -2,57 +2,92 @@
 
 @section('content')
 
-<div class="card shadow">
+<div class="container">
 
-    <div class="card-header bg-success text-white">
+    <h2 class="mb-4 text-success">
+        ✅ Paiements reçus
+    </h2>
 
-        <h4>✅ Paiements reçus</h4>
+    <div class="alert alert-success">
+
+        <h5 class="mb-2">
+            Résumé
+        </h5>
+
+        <strong>
+            {{ count($listePayes) }}
+        </strong>
+
+        paiement(s) reçu(s).
 
     </div>
 
-    <div class="card-body">
+    <div class="card shadow">
 
-        <table class="table table-bordered">
+        <div class="card-body">
 
-            <thead>
+            <table class="table table-bordered table-striped">
 
-                <tr>
-                    <th>Locataire</th>
-                    <th>Logement</th>
-                    <th>Loyer</th>
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                @forelse($listePayes as $contrat)
+                <thead>
 
                     <tr>
-
-                        <td>{{ $contrat->locataire->nom ?? 'N/A' }}</td>
-
-                        <td>{{ $contrat->logement->numero ?? 'N/A' }}</td>
-
-                        <td>{{ number_format($contrat->loyer,2,',',' ') }} $</td>
-
+                        <th>Contrat</th>
+                        <th>Locataire</th>
+                        <th>Logement</th>
+                        <th>Loyer</th>
+                        <th>Statut</th>
                     </tr>
 
-                @empty
+                </thead>
 
-                    <tr>
+                <tbody>
 
-                        <td colspan="3" class="text-center">
-                            Aucun paiement
-                        </td>
+                    @forelse($listePayes as $contrat)
 
-                    </tr>
+                        <tr>
 
-                @endforelse
+                            <td>
+                                #{{ $contrat->id }}
+                            </td>
 
-            </tbody>
+                            <td>
+                                {{ $contrat->locataire->nom ?? '' }}
+                                {{ $contrat->locataire->prenom ?? '' }}
+                            </td>
 
-        </table>
+                            <td>
+                                {{ $contrat->logement->numero ?? '' }}
+                            </td>
+
+                            <td>
+                                {{ number_format($contrat->loyer,2,',',' ') }} $
+                            </td>
+
+                            <td>
+                                ✅ Paiement reçu
+                            </td>
+
+                        </tr>
+
+                    @empty
+
+                        <tr>
+
+                            <td colspan="5" class="text-center">
+
+                                Aucun paiement trouvé
+
+                            </td>
+
+                        </tr>
+
+                    @endforelse
+
+                </tbody>
+
+            </table>
+
+        </div>
 
     </div>
 

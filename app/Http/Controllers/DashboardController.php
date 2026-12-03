@@ -328,49 +328,101 @@ return view(
 
 public function impayes()
 {
+    $contratsActifs = Contrat::with([
+        'locataire',
+        'logement'
+    ])
+    ->where('statut', 'Actif')
+    ->get();
+
+    $listeImpayes = [];
+
+    foreach ($contratsActifs as $contrat) {
+
+        $paiementExiste = Paiement::where(
+            'contrat_id',
+            $contrat->id
+        )
+        ->whereMonth(
+            'date_paiement',
+            now()->month
+        )
+        ->whereYear(
+            'date_paiement',
+            now()->year
+        )
+        ->exists();
+
+        if (!$paiementExiste) {
+            $listeImpayes[] = $contrat;
+        }
+    }
+
     return view(
         'dashboard.impayes',
-        [
-            'listeImpayes' => Contrat::with([
-                'locataire',
-                'logement'
-            ])->where(
-                'statut',
-                'Actif'
-            )->get()
-        ]
+        compact('listeImpayes')
     );
 }
-
 public function payes()
 {
+    $contratsActifs = Contrat::with([
+        'locataire',
+        'logement'
+    ])
+    ->where('statut', 'Actif')
+    ->get();
+
+    $listePayes = [];
+
+    foreach ($contratsActifs as $contrat) {
+
+        $paiementExiste = Paiement::where(
+            'contrat_id',
+            $contrat->id
+        )
+        ->whereMonth(
+            'date_paiement',
+            now()->month
+        )
+        ->whereYear(
+            'date_paiement',
+            now()->year
+        )
+        ->exists();
+
+        if ($paiementExiste) {
+            $listePayes[] = $contrat;
+        }
+    }
+
     return view(
         'dashboard.payes',
-        [
-            'listePayes' => Contrat::with([
-                'locataire',
-                'logement'
-            ])->where(
-                'statut',
-                'Actif'
-            )->get()
-        ]
+        compact('listePayes')
     );
 }
 
 public function echeances()
 {
+    $listeEcheances = Contrat::with([
+        'locataire',
+        'logement'
+    ])
+    ->where('statut', 'Actif')
+    ->whereDate(
+        'date_fin',
+        '<=',
+        now()->copy()->addDays(7)
+    )
+    ->whereDate(
+        'date_fin',
+        '>=',
+        now()
+    )
+    ->get();
+
     return view(
         'dashboard.echeances',
-        [
-            'listeEcheances' => Contrat::with([
-                'locataire',
-                'logement'
-            ])->where(
-                'statut',
-                'Actif'
-            )->get()
-        ]
+        compact('listeEcheances')
     );
 }
 

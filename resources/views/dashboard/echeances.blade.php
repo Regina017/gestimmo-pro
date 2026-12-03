@@ -2,57 +2,93 @@
 
 @section('content')
 
-<div class="card shadow">
+<div class="container">
 
-    <div class="card-header bg-warning">
+    <h2 class="mb-4 text-warning">
+        ⏳ Contrats à échéance
+    </h2>
 
-        <h4>⏳ Contrats à échéance</h4>
+    <div class="alert alert-warning">
+
+        <h5 class="mb-2">
+            Résumé
+        </h5>
+
+        <strong>
+            {{ count($listeEcheances) }}
+        </strong>
+
+        contrat(s) arrivent à échéance prochainement.
 
     </div>
 
-    <div class="card-body">
+    <div class="card shadow">
 
-        <table class="table table-bordered">
+        <div class="card-body">
 
-            <thead>
+            <table class="table table-bordered table-striped">
 
-                <tr>
-                    <th>Locataire</th>
-                    <th>Logement</th>
-                    <th>Date fin</th>
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                @forelse($listeEcheances as $contrat)
+                <thead>
 
                     <tr>
-
-                        <td>{{ $contrat->locataire->nom ?? 'N/A' }}</td>
-
-                        <td>{{ $contrat->logement->numero ?? 'N/A' }}</td>
-
-                        <td>{{ $contrat->date_fin->format('d/m/Y') }}</td>
-
+                        <th>Contrat</th>
+                        <th>Locataire</th>
+                        <th>Logement</th>
+                        <th>Date fin</th>
+                        <th>Jours restants</th>
                     </tr>
 
-                @empty
+                </thead>
 
-                    <tr>
+                <tbody>
 
-                        <td colspan="3" class="text-center">
-                            Aucune échéance
-                        </td>
+                    @forelse($listeEcheances as $contrat)
 
-                    </tr>
+                        <tr>
 
-                @endforelse
+                            <td>
+                                #{{ $contrat->id }}
+                            </td>
 
-            </tbody>
+                            <td>
+                                {{ $contrat->locataire->nom ?? '' }}
+                                {{ $contrat->locataire->prenom ?? '' }}
+                            </td>
 
-        </table>
+                            <td>
+                                {{ $contrat->logement->numero ?? '' }}
+                            </td>
+
+                            <td>
+                                {{ \Carbon\Carbon::parse($contrat->date_fin)->format('d/m/Y') }}
+                            </td>
+
+                            <td>
+                                {{ now()->diffInDays($contrat->date_fin) }}
+                                jour(s)
+                            </td>
+
+                        </tr>
+
+                    @empty
+
+                        <tr>
+
+                            <td colspan="5" class="text-center">
+
+                                ✅ Aucune échéance proche
+
+                            </td>
+
+                        </tr>
+
+                    @endforelse
+
+                </tbody>
+
+            </table>
+
+        </div>
 
     </div>
 
